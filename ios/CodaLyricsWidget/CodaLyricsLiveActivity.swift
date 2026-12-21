@@ -18,49 +18,27 @@ struct CodaLyricsLiveActivity: Widget {
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    ArtworkPlaceholder(size: 44)
-                }
-                DynamicIslandExpandedRegion(.center) {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(context.attributes.title)
-                            .font(.subheadline.weight(.semibold))
-                            .lineLimit(1)
-                        Text(context.attributes.artist)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                    }
+                    ArtworkPlaceholder(size: 36)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Image(systemName: context.state.isPlaying ? "pause.fill" : "play.fill")
+                    Image(systemName: context.state.isPlaying ? "waveform" : "pause.fill")
                         .font(.title3)
                         .foregroundStyle(.white)
                 }
+                // The lyric sits in the row under the island, centered,
+                // one line at a time — the layout the user asked for.
                 DynamicIslandExpandedRegion(.bottom) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(context.state.currentLine)
-                            .font(.headline)
-                            .lineLimit(2)
-                        if let nextLine = context.state.nextLine {
-                            Text(nextLine)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                        }
-                        LyricsProgressBar(fraction: context.state.progressFraction)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(context.state.currentLine)
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, alignment: .center)
                 }
             } compactLeading: {
                 ArtworkPlaceholder(size: 22)
             } compactTrailing: {
-                // The current line, truncated by the island's own width.
-                // This is the whole point of the feature: lyrics readable
-                // without expanding anything.
-                Text(context.state.currentLine)
-                    .font(.caption.weight(.medium))
-                    .lineLimit(1)
-                    .frame(maxWidth: 110, alignment: .leading)
+                Image(systemName: context.state.isPlaying ? "waveform" : "pause.fill")
+                    .foregroundStyle(.white)
             } minimal: {
                 Image(systemName: context.state.isPlaying ? "waveform" : "music.note")
                     .foregroundStyle(.white)
