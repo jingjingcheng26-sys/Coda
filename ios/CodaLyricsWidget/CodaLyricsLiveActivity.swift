@@ -21,9 +21,8 @@ struct CodaLyricsLiveActivity: Widget {
                     ArtworkPlaceholder(size: 36)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Image(systemName: context.state.isPlaying ? "waveform" : "pause.fill")
+                    WaveformIcon(isPlaying: context.state.isPlaying)
                         .font(.title3)
-                        .foregroundStyle(.white)
                 }
                 // The lyric sits in the row under the island, centered,
                 // one line at a time — the layout the user asked for.
@@ -37,11 +36,9 @@ struct CodaLyricsLiveActivity: Widget {
             } compactLeading: {
                 ArtworkPlaceholder(size: 22)
             } compactTrailing: {
-                Image(systemName: context.state.isPlaying ? "waveform" : "pause.fill")
-                    .foregroundStyle(.white)
+                WaveformIcon(isPlaying: context.state.isPlaying)
             } minimal: {
-                Image(systemName: context.state.isPlaying ? "waveform" : "music.note")
-                    .foregroundStyle(.white)
+                WaveformIcon(isPlaying: context.state.isPlaying)
             }
         }
     }
@@ -117,5 +114,28 @@ private struct LyricsProgressBar: View {
             }
         }
         .frame(height: 4)
+    }
+}
+
+/// Animated waveform while playing, pause glyph otherwise. The variable
+/// color symbol effect (iOS 17+) cycles the bars like the system Now
+/// Playing island; on iOS 16.1 it falls back to a static waveform.
+private struct WaveformIcon: View {
+    let isPlaying: Bool
+
+    var body: some View {
+        if isPlaying {
+            if #available(iOS 17.0, *) {
+                Image(systemName: "waveform")
+                    .symbolEffect(.variableColor.iterative, options: .repeating)
+                    .foregroundStyle(.white)
+            } else {
+                Image(systemName: "waveform")
+                    .foregroundStyle(.white)
+            }
+        } else {
+            Image(systemName: "pause.fill")
+                .foregroundStyle(.white)
+        }
     }
 }
