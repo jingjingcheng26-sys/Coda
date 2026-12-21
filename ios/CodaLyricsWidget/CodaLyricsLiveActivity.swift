@@ -24,14 +24,10 @@ struct CodaLyricsLiveActivity: Widget {
                     WaveformIcon(isPlaying: context.state.isPlaying)
                         .font(.title3)
                 }
-                // The lyric sits in the row under the island, centered,
-                // one line at a time — the layout the user asked for.
-                DynamicIslandExpandedRegion(.bottom) {
+                DynamicIslandExpandedRegion(.center) {
                     Text(context.state.currentLine)
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity, alignment: .center)
                 }
             } compactLeading: {
                 ArtworkPlaceholder(size: 22)
