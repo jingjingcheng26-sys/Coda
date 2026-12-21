@@ -99,20 +99,26 @@ final class LyricsLiveActivityManager {
         guard player.isPlaying || activity != nil else { return }
 
         let lines = lyrics.synchronizedLines
+        let elapsed = max(player.livePlaybackTime, 0)
+        // The cursor reports no active line during intros and instrumental
+        // gaps; fall back to the last line whose time has passed so the
+        // island shows lyrics instead of a placeholder.
         let activeIndex = player.lyricsCursor.activeIndex
+            ?? lines.indices.last { lines[$0].time <= elapsed }
         let currentText = activeIndex.flatMap { lines.indices.contains($0) ? lines[$0].text : nil }?
             .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let nextIndex = lines.indices.first {
             $0 > (activeIndex ?? -1)
                 && !lines[$0].text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
-        let elapsed = max(player.livePlaybackTime, 0)
+        let nextText = nextIndex.map {
+            lines[$0].text.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
         let duration = player.duration > 0 ? player.duration : track.duration
         let state = CodaLyricsActivityAttributes.ContentState(
-            currentLine: Self.truncated(currentText.isEmpty ? "♪" : currentText),
-            nextLine: nextIndex.map {
-                Self.truncated(lines[$0].text.trimmingCharacters(in: .whitespacesAndNewlines))
-            },
+            // During an intro/gap show the upcoming line rather than ♪.
+            currentLine: Self.truncated(currentText.isEmpty ? (nextText ?? "♪") : currentText),
+            nextLine: nextText.map { Self.truncated($0) },
             isPlaying: player.isPlaying,
             elapsed: elapsed,
             duration: duration,
