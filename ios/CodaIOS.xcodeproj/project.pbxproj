@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C0DA11A10000000000000011 /* CodaLyricsWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DA11A10000000000000021 /* CodaLyricsWidgetBundle.swift */; };
+		C0DA11A10000000000000012 /* CodaLyricsLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DA11A10000000000000022 /* CodaLyricsLiveActivity.swift */; };
+		C0DA11A10000000000000013 /* CodaLyricsActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DA11A10000000000000023 /* CodaLyricsActivityAttributes.swift */; };
+		C0DA11A10000000000000014 /* CodaLyricsWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = C0DA11A10000000000000002 /* CodaLyricsWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		08B0DE0148ADA0B394AB613F /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = E2D57F7E6C3F5136DAF6322F /* LICENSE */; };
 		0A2B4E3E38405A59DBC1AEA2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9612D317EF476475C29BFEED /* PrivacyInfo.xcprivacy */; };
 		57693DB7F4AAC2DDA7D8A62E /* CodaIOSUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5155B9FE65F4DACE335B77B /* CodaIOSUITests.swift */; };
@@ -20,6 +24,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		C0DA11A10000000000000052 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7A4D419366FFBB9BCA87E059 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0DA11A10000000000000001;
+			remoteInfo = CodaLyricsWidget;
+		};
 		1BC3B8BD3E5F425E6ADFBF9D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 7A4D419366FFBB9BCA87E059 /* Project object */;
@@ -29,7 +40,26 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		C0DA11A10000000000000006 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C0DA11A10000000000000014 /* CodaLyricsWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		C0DA11A10000000000000002 /* CodaLyricsWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CodaLyricsWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0DA11A10000000000000021 /* CodaLyricsWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodaLyricsWidgetBundle.swift; sourceTree = "<group>"; };
+		C0DA11A10000000000000022 /* CodaLyricsLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodaLyricsLiveActivity.swift; sourceTree = "<group>"; };
+		C0DA11A10000000000000023 /* CodaLyricsActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CodaLyricsActivityAttributes.swift; path = ../Sources/Coda/Core/Player/LiveActivity/CodaLyricsActivityAttributes.swift; sourceTree = SOURCE_ROOT; };
+		C0DA11A10000000000000024 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		4F4C6821CD0A5450563AE1EF /* CodaIOSCoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CodaIOSCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5AAAA9C1D5EBB7F61ACFB5B0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5D3392DE1AE24C9863DD9E48 /* CarPlayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayTests.swift; sourceTree = "<group>"; };
@@ -48,6 +78,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		C0DA11A10000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		00A1DB2AECD549A3374C46B6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -67,6 +104,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C0DA11A10000000000000031 /* CodaLyricsWidget */ = {
+			isa = PBXGroup;
+			children = (
+				C0DA11A10000000000000021 /* CodaLyricsWidgetBundle.swift */,
+				C0DA11A10000000000000022 /* CodaLyricsLiveActivity.swift */,
+				C0DA11A10000000000000023 /* CodaLyricsActivityAttributes.swift */,
+				C0DA11A10000000000000024 /* Info.plist */,
+			);
+			path = CodaLyricsWidget;
+			sourceTree = "<group>";
+		};
 		089D418A27C0934534D865E4 /* CodaIOSCoreTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -135,6 +183,7 @@
 			isa = PBXGroup;
 			children = (
 				71BE902DF48C9652E0BC1163 /* CodaIOS.app */,
+				C0DA11A10000000000000002 /* CodaLyricsWidget.appex */,
 				4F4C6821CD0A5450563AE1EF /* CodaIOSCoreTests.xctest */,
 				779EB0DAAFDB96CBE879E3D4 /* CodaIOSUITests.xctest */,
 			);
@@ -146,6 +195,7 @@
 			children = (
 				740558CDDA39D33906E0EF9A /* Coda */,
 				CA5FA9E3098CFA3BF58778E2 /* CodaIOS */,
+				C0DA11A10000000000000031 /* CodaLyricsWidget */,
 				16A9A00F556B790BBDE1C94D /* CodaIOSUITests */,
 				BA1033F9F966A89957E8D579 /* Packages */,
 				A23FA285C6D4761E4FE84773 /* Products */,
@@ -188,6 +238,25 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		C0DA11A10000000000000001 /* CodaLyricsWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0DA11A10000000000000041 /* Build configuration list for PBXNativeTarget "CodaLyricsWidget" */;
+			buildPhases = (
+				C0DA11A10000000000000003 /* Sources */,
+				C0DA11A10000000000000004 /* Frameworks */,
+				C0DA11A10000000000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CodaLyricsWidget;
+			packageProductDependencies = (
+			);
+			productName = CodaLyricsWidget;
+			productReference = C0DA11A10000000000000002 /* CodaLyricsWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		7C6D7277A32475D977434568 /* CodaIOSCoreTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A082814E325F218541BC55E7 /* Build configuration list for PBXNativeTarget "CodaIOSCoreTests" */;
@@ -214,10 +283,12 @@
 				91EC136582BF779CFE626C2C /* Sources */,
 				FBBC62CA24B748C5B6839C08 /* Resources */,
 				00A1DB2AECD549A3374C46B6 /* Frameworks */,
+				C0DA11A10000000000000006 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C0DA11A10000000000000051 /* PBXTargetDependency */,
 			);
 			name = CodaIOS;
 			packageProductDependencies = (
@@ -261,6 +332,9 @@
 					96483245763A5282848511CE = {
 						ProvisioningStyle = Automatic;
 					};
+					C0DA11A10000000000000001 = {
+						ProvisioningStyle = Automatic;
+					};
 					D5EFED5B949AEA5FA3DBAF7D = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -285,6 +359,7 @@
 			projectRoot = "";
 			targets = (
 				96483245763A5282848511CE /* CodaIOS */,
+				C0DA11A10000000000000001 /* CodaLyricsWidget */,
 				7C6D7277A32475D977434568 /* CodaIOSCoreTests */,
 				D5EFED5B949AEA5FA3DBAF7D /* CodaIOSUITests */,
 			);
@@ -292,6 +367,13 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		C0DA11A10000000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FBBC62CA24B748C5B6839C08 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -307,6 +389,16 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		C0DA11A10000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0DA11A10000000000000011 /* CodaLyricsWidgetBundle.swift in Sources */,
+				C0DA11A10000000000000012 /* CodaLyricsLiveActivity.swift in Sources */,
+				C0DA11A10000000000000013 /* CodaLyricsActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6D7BF9460DD36B5E3D1E3DB3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -334,6 +426,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		C0DA11A10000000000000051 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0DA11A10000000000000001 /* CodaLyricsWidget */;
+			targetProxy = C0DA11A10000000000000052 /* PBXContainerItemProxy */;
+		};
 		F7373D108A5BF0AD815F8F97 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 96483245763A5282848511CE /* CodaIOS */;
@@ -342,6 +439,56 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		C0DA11A10000000000000042 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 977AC5BC0767B03AD12C37A3 /* Debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9ZGVJ862WJ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CodaLyricsWidget/Info.plist;
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Coda 歌词";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CODA_BUNDLE_IDENTIFIER).lyrics-widget";
+				PRODUCT_NAME = CodaLyricsWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C0DA11A10000000000000043 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B00277ADAC538A9623C07E30 /* Release.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = M2DXV97G43;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CodaLyricsWidget/Info.plist;
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Coda 歌词";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CODA_BUNDLE_IDENTIFIER).lyrics-widget";
+				PRODUCT_NAME = CodaLyricsWidget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		0FF63F9F977B65D2D0D692A8 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = DE922B3FD74800DAA3596CB9 /* Tests.xcconfig */;
@@ -556,6 +703,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		C0DA11A10000000000000041 /* Build configuration list for PBXNativeTarget "CodaLyricsWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0DA11A10000000000000042 /* Debug */,
+				C0DA11A10000000000000043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		0475223A0C9E72379FCD46E2 /* Build configuration list for PBXNativeTarget "CodaIOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

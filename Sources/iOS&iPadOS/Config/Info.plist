@@ -21,6 +21,15 @@
     <array>
         <string>audio</string>
     </array>
+    <!-- Lyrics Live Activity (Dynamic Island / lock screen), rendered by the
+         CodaLyricsWidget extension. Frequent updates are declared because
+         lyric lines change every few seconds; the user can turn frequent
+         updates, or Live Activities for Coda entirely, off in Settings,
+         and LyricsLiveActivityManager then silently does nothing. -->
+    <key>NSSupportsLiveActivities</key>
+    <true/>
+    <key>NSSupportsLiveActivitiesFrequentUpdates</key>
+    <true/>
     <!-- .codaplugin packages (Settings ▸ 插件 ▸ 从文件安装). Without this the
          file picker sees them as an unknown type and greys them out. -->
     <key>UTExportedTypeDeclarations</key>

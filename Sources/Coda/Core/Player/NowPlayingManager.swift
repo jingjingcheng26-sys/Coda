@@ -16,6 +16,14 @@ final class NowPlayingManager {
 
     func attach(to player: PlayerService) {
         self.player = player
+        #if os(iOS)
+        // Lyrics in the Dynamic Island / lock screen. The manager observes
+        // the same player state this class mirrors into Now Playing; it is
+        // a no-op below iOS 16.1 and when the user disabled Live Activities.
+        if #available(iOS 16.1, *) {
+            LyricsLiveActivityManager.shared.attach(to: player)
+        }
+        #endif
         playbackStateCancellables.removeAll()
         let center = MPRemoteCommandCenter.shared()
 
@@ -175,6 +183,11 @@ final class NowPlayingManager {
     }
 
     func clear() {
+        #if os(iOS)
+        if #available(iOS 16.1, *) {
+            LyricsLiveActivityManager.shared.endAll()
+        }
+        #endif
         artworkTask?.cancel()
         artworkTask = nil
         info = [:]
