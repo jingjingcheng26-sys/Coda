@@ -36,7 +36,12 @@ struct CodaLyricsLiveActivity: Widget {
             } compactLeading: {
                 ArtworkPlaceholder(size: 22)
             } compactTrailing: {
-                WaveformIcon(isPlaying: context.state.isPlaying)
+                // Lyric in the small island itself, so no expanded
+                // black box is needed to read it.
+                Text(context.state.currentLine)
+                    .font(.caption.weight(.medium))
+                    .lineLimit(1)
+                    .frame(maxWidth: 120, alignment: .leading)
             } minimal: {
                 WaveformIcon(isPlaying: context.state.isPlaying)
             }
